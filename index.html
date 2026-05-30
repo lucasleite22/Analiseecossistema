@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecossistema Viva — Análise Estratégica & Pipeline 6M</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --surface2: #1a1e29;
+    --surface3: #1f2435;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --text: #e8eaf0;
+    --muted: #5a6080;
+    --muted2: #8890b0;
+    --col1: #f5c842;
+    --col2: #4a9fff;
+    --col3: #3ddc84;
+    --col1-bg: rgba(245,200,66,0.08);
+    --col2-bg: rgba(74,159,255,0.08);
+    --col3-bg: rgba(61,220,132,0.08);
+    --danger: #ff5c6a;
+    --orange: #fb923c;
+    --purple: #a78bfa;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 14px;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; z-index: 0;
+  }
+  .app { position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    padding: 24px 40px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,15,20,0.9);
+  }
+  .logo {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.05rem; letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--col3); display: inline-block; }
+  .header-meta { font-size: 0.75rem; color: var(--muted); display: flex; gap: 20px; align-items: center; }
+  .header-badge {
+    background: var(--col3-bg); color: var(--col3);
+    border: 1px solid rgba(61,220,132,0.2);
+    padding: 4px 12px; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex; gap: 0;
+    padding: 0 40px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .tab-btn {
+    background: none; border: none; color: var(--muted);
+    padding: 14px 22px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--text); border-bottom-color: var(--col2); font-weight: 600; }
+
+  /* CONTENT */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* SECTION WRAPPER */
+  .section { padding: 36px 40px; }
+
+  /* SECTION HEADER */
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.5rem; letter-spacing: -0.03em;
+    margin-bottom: 6px;
+  }
+  .section-sub { color: var(--muted2); font-size: 0.85rem; margin-bottom: 32px; line-height: 1.6; }
+
+  /* PROJECT BADGE HEADER */
+  .project-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 28px; padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .project-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; flex-shrink: 0;
+  }
+  .project-header-text h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.2rem; letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .project-header-text p { color: var(--muted2); font-size: 0.8rem; line-height: 1.5; }
+  .maturity-tag {
+    margin-left: auto; flex-shrink: 0;
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+
+  /* INDICATOR GROUPS */
+  .indicator-groups { display: flex; flex-direction: column; gap: 28px; }
+
+  .indicator-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .group-title {
+    padding: 14px 20px 12px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .group-dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  .indicators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+  }
+  .ind-cell {
+    background: var(--surface);
+    padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .ind-label {
+    font-size: 0.67rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .ind-value {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 1.1rem; line-height: 1.2; letter-spacing: -0.02em;
+  }
+  .ind-sub { font-size: 0.72rem; color: var(--muted2); margin-top: 2px; line-height: 1.4; }
+
+  /* VERDICT ROW */
+  .verdict-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 14px; margin-top: 20px;
+  }
+  .verdict-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .verdict-card .label {
+    font-size: 0.67rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
+  }
+  .verdict-card .val {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .verdict-card .note { font-size: 0.73rem; color: var(--muted2); margin-top: 4px; line-height: 1.4; }
+
+  /* SCORE BAR */
+  .score-section { margin-top: 20px; }
+  .score-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid var(--border);
+  }
+  .score-row:last-child { border-bottom: none; }
+  .score-label { font-size: 0.78rem; color: var(--muted2); width: 180px; flex-shrink: 0; }
+  .score-bar { flex: 1; height: 5px; background: rgba(255,255,255,0.07); border-radius: 3px; overflow: hidden; }
+  .score-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+  .score-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.78rem; width: 40px; text-align: right; flex-shrink: 0; }
+
+  /* PROJECT TABS */
+  .proj-tabs { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+  .proj-tab {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--muted); padding: 8px 18px; border-radius: 8px;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 500; transition: all 0.18s;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .proj-tab:hover { border-color: var(--border2); color: var(--text); }
+  .proj-tab.active { background: var(--surface2); border-color: var(--border2); color: var(--text); font-weight: 600; }
+  .proj-content { display: none; }
+  .proj-content.active { display: block; }
+
+  /* PRIORITY LABEL */
+  .lbl { padding: 3px 9px; border-radius: 5px; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .lbl-green { background: rgba(61,220,132,0.12); color: var(--col3); }
+  .lbl-yellow { background: rgba(245,200,66,0.12); color: var(--col1); }
+  .lbl-red { background: rgba(255,92,106,0.12); color: var(--danger); }
+  .lbl-blue { background: rgba(74,159,255,0.12); color: var(--col2); }
+  .lbl-orange { background: rgba(251,146,60,0.12); color: var(--orange); }
+  .lbl-purple { background: rgba(167,139,250,0.12); color: var(--purple); }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+  /* PIPELINE SECTION */
+  .pipeline-wrap { padding: 36px 40px 60px; }
+  .pipeline-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.5rem; letter-spacing: -0.03em; margin-bottom: 6px;
+  }
+  .pipeline-sub { color: var(--muted2); font-size: 0.85rem; margin-bottom: 36px; }
+
+  .pipeline-legend {
+    display: flex; gap: 20px; flex-wrap: wrap;
+    margin-bottom: 28px; padding: 16px 20px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  }
+  .legend-item { display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--muted2); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* TIMELINE */
+  .timeline { position: relative; }
+  .months-header {
+    display: grid; grid-template-columns: 140px repeat(6, 1fr);
+    gap: 0; margin-bottom: 0;
+    border-radius: 10px 10px 0 0; overflow: hidden;
+    border: 1px solid var(--border); border-bottom: none;
+  }
+  .months-header-filler {
+    background: var(--surface2); padding: 12px 16px;
+    font-size: 0.67rem; font-weight: 700; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    border-right: 1px solid var(--border);
+    display: flex; align-items: center;
+  }
+  .month-col-header {
+    background: var(--surface2); padding: 12px 16px;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.78rem; text-align: center;
+    border-right: 1px solid var(--border); color: var(--text);
+  }
+  .month-col-header:last-child { border-right: none; }
+  .month-col-header .month-num { color: var(--muted); font-size: 0.62rem; font-weight: 400; display: block; margin-top: 2px; }
+
+  .timeline-body {
+    border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px; overflow: hidden;
+  }
+  .timeline-row {
+    display: grid; grid-template-columns: 140px repeat(6, 1fr);
+    border-bottom: 1px solid var(--border);
+  }
+  .timeline-row:last-child { border-bottom: none; }
+  .row-label {
+    padding: 16px; background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  }
+  .row-label .name {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.8rem; letter-spacing: -0.01em;
+  }
+  .row-label .phase {
+    font-size: 0.65rem; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .timeline-cell {
+    border-right: 1px solid var(--border);
+    padding: 10px 8px;
+    background: var(--surface2);
+    min-height: 72px;
+    display: flex; flex-direction: column; gap: 4px;
+    position: relative;
+  }
+  .timeline-cell:last-child { border-right: none; }
+  .timeline-cell.active {
+    background: var(--surface);
+  }
+  .cell-bar {
+    border-radius: 6px; padding: 6px 9px;
+    font-size: 0.67rem; font-weight: 600; line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+  .bar-seguro { background: rgba(61,220,132,0.15); color: var(--col3); border: 1px solid rgba(61,220,132,0.2); }
+  .bar-casa { background: rgba(74,159,255,0.15); color: var(--col2); border: 1px solid rgba(74,159,255,0.2); }
+  .bar-auto { background: rgba(245,200,66,0.12); color: var(--col1); border: 1px solid rgba(245,200,66,0.2); }
+  .bar-milestone { background: rgba(167,139,250,0.12); color: var(--purple); border: 1px solid rgba(167,139,250,0.2); }
+  .bar-revenue { background: rgba(251,146,60,0.12); color: var(--orange); border: 1px solid rgba(251,146,60,0.2); }
+
+  .cell-revenue {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.75rem; color: var(--col3); margin-top: auto;
+  }
+
+  /* PHASE LABEL */
+  .phase-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .phase-caixa { background: rgba(61,220,132,0.1); color: var(--col3); border: 1px solid rgba(61,220,132,0.15); }
+  .phase-build { background: rgba(74,159,255,0.1); color: var(--col2); border: 1px solid rgba(74,159,255,0.15); }
+  .phase-scale { background: rgba(245,200,66,0.1); color: var(--col1); border: 1px solid rgba(245,200,66,0.15); }
+
+  /* SUMMARY CARDS */
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 22px;
+    position: relative; overflow: hidden;
+  }
+  .summary-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .summary-card.s1::before { background: var(--col3); }
+  .summary-card.s2::before { background: var(--col2); }
+  .summary-card.s3::before { background: var(--col1); }
+  .summary-icon { font-size: 1.3rem; margin-bottom: 10px; }
+  .summary-name {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1rem; letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .summary-tagline { font-size: 0.75rem; color: var(--muted2); line-height: 1.4; margin-bottom: 16px; }
+  .summary-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .summary-kpi { background: var(--surface2); border-radius: 8px; padding: 10px 12px; }
+  .summary-kpi .k-val {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.92rem; margin-bottom: 2px;
+  }
+  .summary-kpi .k-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+  /* DECISION MATRIX */
+  .matrix-table {
+    width: 100%; border-collapse: collapse;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+    font-size: 0.8rem;
+  }
+  .matrix-table th {
+    background: var(--surface2); padding: 12px 16px;
+    text-align: left; font-family: 'Syne', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700; border-bottom: 1px solid var(--border);
+  }
+  .matrix-table td {
+    padding: 13px 16px; border-bottom: 1px solid var(--border);
+    vertical-align: middle; line-height: 1.5;
+  }
+  .matrix-table tr:last-child td { border-bottom: none; }
+  .matrix-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* INSIGHT BOX */
+  .insight-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px; margin-top: 24px;
+  }
+  .insight-box.green { border-left: 3px solid var(--col3); }
+  .insight-box.blue { border-left: 3px solid var(--col2); }
+  .insight-box.yellow { border-left: 3px solid var(--col1); }
+  .insight-box.red { border-left: 3px solid var(--danger); }
+  .insight-box h4 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.82rem; margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .insight-box p { font-size: 0.78rem; color: var(--muted2); line-height: 1.6; }
+
+  /* MILESTONE LIST */
+  .milestones { display: flex; flex-direction: column; gap: 0; }
+  .milestone {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .milestone:last-child { border-bottom: none; }
+  .ms-month {
+    width: 56px; flex-shrink: 0;
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.72rem; color: var(--muted); text-transform: uppercase;
+    letter-spacing: 0.05em; padding-top: 2px;
+  }
+  .ms-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    flex-shrink: 0; margin-top: 4px;
+  }
+  .ms-content { flex: 1; }
+  .ms-title { font-weight: 600; font-size: 0.85rem; margin-bottom: 3px; }
+  .ms-desc { font-size: 0.75rem; color: var(--muted2); line-height: 1.5; }
+  .ms-revenue {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.8rem; flex-shrink: 0;
+  }
+
+  /* RISK TABLE */
+  .risk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .risk-card {
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+  }
+  .risk-card .r-title { font-weight: 600; font-size: 0.8rem; margin-bottom: 4px; }
+  .risk-card .r-desc { font-size: 0.73rem; color: var(--muted2); line-height: 1.5; }
+  .risk-level {
+    display: inline-flex; align-items: center;
+    padding: 2px 7px; border-radius: 4px;
+    font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+
+  /* FOOTNOTE */
+  .footnote {
+    text-align: center; color: var(--muted); font-size: 0.72rem;
+    padding: 24px 40px; border-top: 1px solid var(--border);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 900px) {
+    header, .section, .pipeline-wrap { padding-left: 20px; padding-right: 20px; }
+    .nav-tabs { padding: 0 20px; }
+    .indicators-grid { grid-template-columns: 1fr 1fr; }
+    .summary-grid { grid-template-columns: 1fr; }
+    .verdict-row { grid-template-columns: 1fr; }
+    .months-header, .timeline-row { grid-template-columns: 100px repeat(6, 1fr); }
+    .risk-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <span class="logo-dot"></span>
+    Ecossistema Viva + Seguro
+  </div>
+  <div class="header-meta">
+    <span>Belém · São Luís · Teresina · Fortaleza</span>
+    <span class="header-badge">Análise Estratégica · Mai 2026</span>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('pipeline')">Pipeline 6 Meses</button>
+  <button class="tab-btn" onclick="switchTab('seguro')">🛡️ SeguroViva</button>
+  <button class="tab-btn" onclick="switchTab('casa')">🏠 CasaViva</button>
+  <button class="tab-btn" onclick="switchTab('auto')">🚗 AutoViva</button>
+  <button class="tab-btn" onclick="switchTab('matrix')">📊 Matriz Comparativa</button>
+</div>
+
+<!-- ========================= PIPELINE TAB ========================= -->
+<div id="tab-pipeline" class="tab-content active">
+<div class="pipeline-wrap">
+
+  <div class="pipeline-title">Pipeline Visual de 6 Meses</div>
+  <div class="pipeline-sub">Organizado por ROI × Energia × Caixa. Frente: ganho rápido. Fundos: escala com equipe.</div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+    <div class="summary-card s1">
+      <div class="summary-icon">🛡️</div>
+      <div class="summary-name">SeguroViva</div>
+      <div class="summary-tagline">Digitalizar corretora existente + embedded nos outros apps. Caixa imediato sem custo de aquisição.</div>
+      <div class="summary-kpis">
+        <div class="summary-kpi"><div class="k-val" style="color:var(--col3)">R$ 45k</div><div class="k-label">Receita M3</div></div>
+        <div class="summary-kpi"><div class="k-val" style="color:var(--col3)">~80%</div><div class="k-label">Margem Bruta</div></div>
+        <div class="summary-kpi"><div class="k-val">Baixa</div><div class="k-label">Energia Mental</div></div>
+        <div class="summary-kpi"><div class="k-val">4–5 sem</div><div class="k-label">TTM</div></div>
+      </div>
+    </div>
+    <div class="summary-card s2">
+      <div class="summary-icon">🏠</div>
+      <div class="summary-name">CasaViva</div>
+      <div class="summary-tagline">Portal imobiliário SaaS para corretores. Maior potencial de receita recorrente e valuation do ecossistema.</div>
+      <div class="summary-kpis">
+        <div class="summary-kpi"><div class="k-val" style="color:var(--col2)">R$ 62k</div><div class="k-label">Receita M6</div></div>
+        <div class="summary-kpi"><div class="k-val" style="color:var(--col2)">~85%</div><div class="k-label">Margem Bruta</div></div>
+        <div class="summary-kpi"><div class="k-val">Alta</div><div class="k-label">Energia Mental</div></div>
+        <div class="summary-kpi"><div class="k-val">10–14 sem</div><div class="k-label">TTM</div></div>
+      </div>
+    </div>
+    <div class="summary-card s3">
+      <div class="summary-icon">🚗</div>
+      <div class="summary-name">AutoViva</div>
+      <div class="summary-tagline">Marketplace P2P de carros com seguro embedded. Maior complexidade técnica; depende de massa crítica de hosts.</div>
+      <div class="summary-kpis">
+        <div class="summary-kpi"><div class="k-val" style="color:var(--col1)">R$ 28k</div><div class="k-label">Receita M6</div></div>
+        <div class="summary-kpi"><div class="k-val" style="color:var(--col1)">~78%</div><div class="k-label">Margem Bruta</div></div>
+        <div class="summary-kpi"><div class="k-val">Alta</div><div class="k-label">Energia Mental</div></div>
+        <div class="summary-kpi"><div class="k-val">16–20 sem</div><div class="k-label">TTM</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE LABELS -->
+  <div style="display:flex;gap:12px;margin-bottom:20px;align-items:center;flex-wrap:wrap">
+    <span style="font-size:0.75rem;color:var(--muted);margin-right:4px;">Fases:</span>
+    <span class="phase-badge phase-caixa">● Fase 1 — Caixa (M1–M2)</span>
+    <span class="phase-badge phase-build">● Fase 2 — Construção (M3–M4)</span>
+    <span class="phase-badge phase-scale">● Fase 3 — Escala (M5–M6)</span>
+  </div>
+
+  <!-- TIMELINE GRID -->
+  <div class="timeline">
+    <div class="months-header">
+      <div class="months-header-filler">Projeto</div>
+      <div class="month-col-header">Mês 1<span class="month-num">Jun 26</span></div>
+      <div class="month-col-header">Mês 2<span class="month-num">Jul 26</span></div>
+      <div class="month-col-header">Mês 3<span class="month-num">Ago 26</span></div>
+      <div class="month-col-header">Mês 4<span class="month-num">Set 26</span></div>
+      <div class="month-col-header">Mês 5<span class="month-num">Out 26</span></div>
+      <div class="month-col-header">Mês 6<span class="month-num">Nov 26</span></div>
+    </div>
+
+    <div class="timeline-body">
+
+      <!-- ROW: SeguroViva -->
+      <div class="timeline-row">
+        <div class="row-label">
+          <div class="name">🛡️ SeguroViva</div>
+          <div class="phase" style="color:var(--col3)">Fase 1 — Caixa</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-seguro">🔧 Digitalizar portal + onboarding digital</div>
+          <div class="cell-bar bar-seguro">📋 Apólices por link/WhatsApp</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-seguro">🚀 Lançar seguro embedded AutoViva</div>
+          <div class="cell-bar bar-milestone">🎯 Break-even Mês 2</div>
+          <div class="cell-revenue">≥ R$ 15k</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-seguro">🏠 Integrar com CasaViva (seg. habitacional)</div>
+          <div class="cell-revenue">≥ R$ 45k</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-seguro">🔌 API B2B para terceiros (R$ 2–8k/mês)</div>
+          <div class="cell-revenue">≥ R$ 100k</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-seguro">📊 PME + seguro rural (parceria)</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-seguro">🌐 Escala nacional via API</div>
+          <div class="cell-revenue">≥ R$ 280k</div>
+        </div>
+      </div>
+
+      <!-- ROW: CasaViva -->
+      <div class="timeline-row">
+        <div class="row-label">
+          <div class="name">🏠 CasaViva</div>
+          <div class="phase" style="color:var(--col2)">Fase 2 — Construção</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-casa">🗺️ Definir escopo MVP mínimo</div>
+          <div class="cell-bar bar-casa">📐 Arquitetura + setup infra</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-casa">💻 Dev: mapa, listagem, cadastro corretor</div>
+          <div class="cell-bar bar-casa">🔍 CasaEstima™ v1 (estimativa automática)</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-casa">🧪 Beta privado (10–20 corretores)</div>
+          <div class="cell-bar bar-milestone">📢 Feedback loop intenso</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-casa">💰 Lançamento comercial — Fortaleza piloto</div>
+          <div class="cell-bar bar-milestone">🎯 Meta: 50 corretores pagantes</div>
+          <div class="cell-revenue">≈ R$ 15k</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-casa">📈 Expandir Belém + São Luís</div>
+          <div class="cell-revenue">≈ R$ 35k</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-casa">🚀 Escalar para 140 corretores</div>
+          <div class="cell-bar bar-revenue">🤝 Contratar Gestor Tráfego</div>
+          <div class="cell-revenue">≈ R$ 62k</div>
+        </div>
+      </div>
+
+      <!-- ROW: AutoViva -->
+      <div class="timeline-row">
+        <div class="row-label">
+          <div class="name">🚗 AutoViva</div>
+          <div class="phase" style="color:var(--col1)">Fase 3 — Escala</div>
+        </div>
+        <div class="timeline-cell">
+          <span style="font-size:0.67rem;color:var(--muted)">Em espera</span>
+        </div>
+        <div class="timeline-cell">
+          <span style="font-size:0.67rem;color:var(--muted)">Em espera</span>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-auto">📋 Escopo técnico + regulatório</div>
+          <div class="cell-bar bar-auto">🤝 Parceria seguradora</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-auto">💻 Dev: booking, PIX split, calendário</div>
+          <div class="cell-bar bar-auto">🔌 Integrar SeguroViva por viagem</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-auto">🧪 Beta Fortaleza (30–50 veículos)</div>
+          <div class="cell-bar bar-milestone">🎯 Primeiras viagens reais</div>
+        </div>
+        <div class="timeline-cell active">
+          <div class="cell-bar bar-auto">🚀 Lançamento — Fortaleza piloto</div>
+          <div class="cell-revenue">≈ R$ 8k</div>
+        </div>
+      </div>
+
+      <!-- ROW: Faturamento Total -->
+      <div class="timeline-row" style="background:rgba(61,220,132,0.03)">
+        <div class="row-label" style="background:rgba(61,220,132,0.05)">
+          <div class="name" style="color:var(--col3)">💰 Faturamento</div>
+          <div class="phase">Ecossistema total</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-revenue" style="font-size:0.9rem">R$ 5–10k</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-revenue" style="font-size:0.9rem">R$ 15–25k</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-revenue" style="font-size:0.9rem">R$ 45–60k</div>
+          <div class="cell-bar bar-milestone" style="font-size:0.65rem;margin-top:4px">🎯 Meta R$30k atingida</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-revenue" style="font-size:0.9rem">R$ 115–130k</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-revenue" style="font-size:0.9rem">R$ 135–160k</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-revenue" style="font-size:0.9rem">R$ 350–370k</div>
+          <div class="cell-bar bar-milestone" style="font-size:0.65rem;margin-top:4px">🏆 Meta R$50k ultrapassada</div>
+        </div>
+      </div>
+
+      <!-- ROW: Time -->
+      <div class="timeline-row" style="background:rgba(167,139,250,0.02)">
+        <div class="row-label" style="background:rgba(167,139,250,0.04)">
+          <div class="name" style="color:var(--purple)">👥 Equipe</div>
+          <div class="phase">Contratações</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <span style="font-size:0.67rem;color:var(--muted)">Só você</span>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <span style="font-size:0.67rem;color:var(--muted)">Só você</span>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-bar bar-milestone" style="font-size:0.65rem">🎯 Avaliar 1º freela</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-bar bar-milestone">🧑‍🎨 Designer Jr</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-bar bar-milestone">📣 Gestor de Tráfego</div>
+          <div class="cell-bar bar-milestone" style="margin-top:4px">💻 Dev Front Jr</div>
+        </div>
+        <div class="timeline-cell" style="justify-content:center;align-items:center">
+          <div class="cell-bar bar-milestone">💻 Dev Back Jr</div>
+          <div class="cell-bar bar-milestone" style="margin-top:4px">Time completo ✅</div>
+        </div>
+      </div>
+
+    </div><!-- end timeline-body -->
+  </div><!-- end timeline -->
+
+  <!-- MILESTONES CRÍTICOS -->
+  <div style="margin-top:36px">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:16px;letter-spacing:-0.01em;">
+      Marcos Críticos de Decisão
+    </div>
+    <div class="milestones">
+      <div class="milestone">
+        <div class="ms-month">Mês 1</div>
+        <div class="ms-dot" style="background:var(--col3)"></div>
+        <div class="ms-content">
+          <div class="ms-title">SeguroViva digital ao ar</div>
+          <div class="ms-desc">Portal de emissão + WhatsApp automático funcionando. Primeiras apólices digitais emitidas pela corretora.</div>
+        </div>
+        <div class="ms-revenue" style="color:var(--col3)">R$ 5–10k</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-month">Mês 2</div>
+        <div class="ms-dot" style="background:var(--col3)"></div>
+        <div class="ms-content">
+          <div class="ms-title">SeguroViva break-even + início CasaViva dev</div>
+          <div class="ms-desc">Corretora digital cobriu custos. Início oficial do desenvolvimento CasaViva com MVP mínimo (listagem + mapa + cadastro).</div>
+        </div>
+        <div class="ms-revenue" style="color:var(--col3)">R$ 15–25k</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-month">Mês 3</div>
+        <div class="ms-dot" style="background:var(--col2)"></div>
+        <div class="ms-content">
+          <div class="ms-title">🎯 META: R$ 30k/mês atingida + CasaViva beta</div>
+          <div class="ms-desc">SeguroViva + CasaViva beta geram caixa suficiente. Decisão de contratar 1º freela ou membro júnior.</div>
+        </div>
+        <div class="ms-revenue" style="color:var(--col2)">R$ 45–60k</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-month">Mês 4</div>
+        <div class="ms-dot" style="background:var(--col2)"></div>
+        <div class="ms-content">
+          <div class="ms-title">CasaViva lançamento comercial Fortaleza</div>
+          <div class="ms-desc">Primeiros 50 corretores pagantes. Início do desenvolvimento AutoViva com caixa garantido pelos outros dois apps.</div>
+        </div>
+        <div class="ms-revenue" style="color:var(--col2)">R$ 115–130k</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-month">Mês 5</div>
+        <div class="ms-dot" style="background:var(--col1)"></div>
+        <div class="ms-content">
+          <div class="ms-title">AutoViva beta + contratação Designer + Tráfego</div>
+          <div class="ms-desc">Primeiros carros na plataforma. Escopo do AutoViva validado operacionalmente. Equipe mínima formada.</div>
+        </div>
+        <div class="ms-revenue" style="color:var(--col1)">R$ 135–160k</div>
+      </div>
+      <div class="milestone">
+        <div class="ms-month">Mês 6</div>
+        <div class="ms-dot" style="background:var(--orange)"></div>
+        <div class="ms-content">
+          <div class="ms-title">🏆 META: R$ 50k+ ultrapassada, time completo</div>
+          <div class="ms-desc">Ecossistema rodando com 3 produtos. Time completo (Front, Back, Designer, Tráfego). Reinvestimento em tráfego pago.</div>
+        </div>
+        <div class="ms-revenue" style="color:var(--orange)">R$ 350–370k</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="insight-box green" style="margin-top:28px">
+    <h4>📌 Por que SeguroViva primeiro?</h4>
+    <p>É o único dos 3 negócios com receita antes de qualquer escala digital: a corretora já existe, já tem clientes e já tem CNPJ + autorização SUSEP. Digitalizar o processo de emissão custa 4–5 semanas de dev leve (formulário, geração de apólice, WhatsApp API, PIX). O caixa gerado financia o desenvolvimento dos outros dois apps sem precisar de capital externo ou investidor. E todo cliente que entrar no CasaViva ou AutoViva futuramente gera uma apólice automaticamente — custo de aquisição zero.</p>
+  </div>
+
+</div><!-- end pipeline-wrap -->
+</div><!-- end tab-pipeline -->
+
+
+<!-- ========================= SEGURO TAB ========================= -->
+<div id="tab-seguro" class="tab-content">
+<div class="section">
+
+  <div class="project-header">
+    <div class="project-icon" style="background:rgba(61,220,132,0.1);">🛡️</div>
+    <div class="project-header-text">
+      <h2>SeguroViva (Edifico Seguros Digital)</h2>
+      <p>Digitalização da corretora existente + seguro embedded em todos os apps do ecossistema. Canal próprio = CAC zero.</p>
+    </div>
+    <span class="maturity-tag lbl-green">Maturidade: Alta — Base Existente</span>
+  </div>
+
+  <div class="indicator-groups">
+
+    <!-- FINANCEIRO -->
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col3)"></span>Indicadores Financeiros</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento M1</div>
+          <div class="ind-value" style="color:var(--col3)">R$ 5–10k</div>
+          <div class="ind-sub">Receita imediata da corretora digitalizada. Sem novos clientes — apenas processo otimizado.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento M3</div>
+          <div class="ind-value" style="color:var(--col3)">R$ 45k</div>
+          <div class="ind-sub">Projeção do documento original. ~600 apólices ativas × R$ 95 prêmio médio × 80% comissão digital.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento M12</div>
+          <div class="ind-value" style="color:var(--col3)">R$ 280k</div>
+          <div class="ind-sub">8.000 apólices ativas. Inclui B2B API + integração CasaViva/AutoViva.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Custo Operacional Mensal</div>
+          <div class="ind-value">R$ 800–1.500</div>
+          <div class="ind-sub">Cloud (AWS/Vercel), WhatsApp Business API, gerador de apólice PDF, domínio. SaaS leve.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Margem Bruta</div>
+          <div class="ind-value" style="color:var(--col3)">~80–82%</div>
+          <div class="ind-sub">Comissão de corretagem (20–35%) + margem técnica (15–25%). Custo marginal por apólice perto de zero.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">ROI Estimado</div>
+          <div class="ind-value" style="color:var(--col3)">Alto — 400%+</div>
+          <div class="ind-sub">Investimento inicial ~R$ 15–40k (dev 4–5 semanas). Recuperado no Mês 2–3. Capital inicial mais baixo do ecossistema.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OPERACIONAL -->
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col2)"></span>Indicadores Operacionais</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Energia Mental</div>
+          <div class="ind-value"><span class="lbl lbl-green">Baixa</span></div>
+          <div class="ind-sub">Digitalização de processo existente. Formulário + geração de PDF + PIX + WhatsApp. Sem arquitetura complexa.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Dedicação Semanal (MVP)</div>
+          <div class="ind-value">8–12h/sem</div>
+          <div class="ind-sub">O menor de todos os projetos. Pode ser feito em paralelo com outras tarefas já na Semana 3.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Time To Market (TTM)</div>
+          <div class="ind-value" style="color:var(--col3)">4–5 semanas</div>
+          <div class="ind-sub">MVP: landing + cadastro cliente + emissão de apólice digital + integração WhatsApp + PIX. Sem marketplace, sem app.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Nível de Maturidade Atual</div>
+          <div class="ind-value"><span class="lbl lbl-green">Alta</span></div>
+          <div class="ind-sub">Corretora Edifico já existe, já tem CNPJ, SUSEP, carteira de clientes. Só falta a camada digital.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Break-even</div>
+          <div class="ind-value">Mês 2–3</div>
+          <div class="ind-sub">O mais rápido do ecossistema. Capital recuperado antes de qualquer outro projeto estar no ar.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Capital Inicial Estimado</div>
+          <div class="ind-value">R$ 15–40k</div>
+          <div class="ind-sub">Dev 4–5 semanas + infra cloud + setup WhatsApp API. Ou zero se você mesmo desenvolver.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DECISÃO -->
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col1)"></span>Indicadores de Tomada de Decisão</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Potencial de Escala</div>
+          <div class="ind-value"><span class="lbl lbl-green">Alto</span></div>
+          <div class="ind-sub">Via API B2B: qualquer marketplace pode integrar o seguro. Nacional via software sem custo marginal de atendimento.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Dependência de Terceiros / Equipe</div>
+          <div class="ind-value"><span class="lbl lbl-green">Baixa</span></div>
+          <div class="ind-sub">Você consegue fazer 100% sozinho no MVP. Precisa de parceiro segurador (já existe via corretora). Sem vendedor externo no início.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">LTV / CAC (canais próprios)</div>
+          <div class="ind-value" style="color:var(--col3)">∞ (sem CAC)</div>
+          <div class="ind-sub">Clientes do CasaViva e AutoViva viram apólices automaticamente. Custo de aquisição = zero nesses canais.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Risco Operacional</div>
+          <div class="ind-value"><span class="lbl lbl-green">Baixo</span></div>
+          <div class="ind-sub">Regulatório SUSEP já resolvido (corretora existente). Risco técnico mínimo. Maior risco: churn de apólice anual (12–18%).</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end indicator-groups -->
+
+  <div class="verdict-row">
+    <div class="verdict-card">
+      <div class="label">Veredicto Executivo</div>
+      <div class="val" style="color:var(--col3)">🟢 EXECUTAR PRIMEIRO</div>
+      <div class="note">Único projeto com receita antes de escala. Financia os outros dois. ROI mais alto, esforço mais baixo, base já existe.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="label">Prioridade no Pipeline</div>
+      <div class="val">Mês 1–2 (Fase Caixa)</div>
+      <div class="note">Digitalizar no Mês 1. Break-even no Mês 2. A partir do Mês 3, roda sozinho enquanto você constrói o CasaViva.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="label">Próximo Passo Imediato</div>
+      <div class="val">Mapear apólices atuais</div>
+      <div class="note">Listar os 5 principais produtos ativos na corretora e montar formulário de emissão digital para cada um. 1 semana.</div>
+    </div>
+  </div>
+
+  <div class="insight-box green" style="margin-top:24px">
+    <h4>⚡ Por que o SeguroViva é o ativo mais valioso do ecossistema</h4>
+    <p>Toda transação dos outros apps gera uma apólice. Sem custo de aquisição adicional. É o único negócio com receita garantida antes de qualquer usuário pagar pelo serviço principal. O LTV/CAC nos canais próprios é matematicamente infinito — nenhuma outra linha de negócio do ecossistema consegue isso. Com a API B2B, cada novo marketplace que integrar multiplica a receita sem adicionar trabalho operacional de corretagem.</p>
+  </div>
+
+</div>
+</div><!-- end tab-seguro -->
+
+
+<!-- ========================= CASA TAB ========================= -->
+<div id="tab-casa" class="tab-content">
+<div class="section">
+
+  <div class="project-header">
+    <div class="project-icon" style="background:rgba(74,159,255,0.1);">🏠</div>
+    <div class="project-header-text">
+      <h2>CasaViva — Portal Imobiliário</h2>
+      <p>Clone do Zillow adaptado ao NE. SaaS para corretores + dados B2B + CasaEstima™. Maior potencial de valuation do ecossistema.</p>
+    </div>
+    <span class="maturity-tag lbl-blue">Maturidade: Média — Escopo Definido</span>
+  </div>
+
+  <div class="indicator-groups">
+
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col3)"></span>Indicadores Financeiros</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento M4 (Lançamento)</div>
+          <div class="ind-value" style="color:var(--col2)">R$ 15k</div>
+          <div class="ind-sub">50 corretores × R$ 299/mês. Primeiros pagantes após período de beta.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento M6</div>
+          <div class="ind-value" style="color:var(--col2)">R$ 62k</div>
+          <div class="ind-sub">140 corretores pagantes × R$ 600 ticket médio + boosts + leads qualificados.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento Ano 1</div>
+          <div class="ind-value" style="color:var(--col2)">R$ 2,1M</div>
+          <div class="ind-sub">620 corretores no M12. Projeção conservadora com 4–6% churn mensal.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Custo Operacional Mensal</div>
+          <div class="ind-value">R$ 3–8k</div>
+          <div class="ind-sub">Mapbox/Google Maps API, cloud (AWS/GCP), CDN para fotos, banco de dados, suporte básico.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Margem Bruta</div>
+          <div class="ind-value" style="color:var(--col2)">~85%</div>
+          <div class="ind-sub">SaaS puro: margem se mantém mesmo com escala. Custo marginal por corretor adicionado é praticamente zero.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">ROI Estimado</div>
+          <div class="ind-value" style="color:var(--col2)">Médio-Alto</div>
+          <div class="ind-sub">Capital inicial estimado R$ 80–120k (dev 10–14 semanas). Break-even no Mês 8. LTV/CAC ~16x (excelente).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col2)"></span>Indicadores Operacionais</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Energia Mental</div>
+          <div class="ind-value"><span class="lbl lbl-red">Alta</span></div>
+          <div class="ind-sub">Mapa interativo, scraping/integração de dados, scoring de bairro, CasaEstima™ (modelo de precificação), dashboard do corretor.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Dedicação Semanal (MVP)</div>
+          <div class="ind-value">25–35h/sem</div>
+          <div class="ind-sub">O mais pesado dos 3. Recomendado iniciar só após o SeguroViva estar rodando e gerando caixa de forma autônoma.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Time To Market (TTM)</div>
+          <div class="ind-value" style="color:var(--col2)">10–14 semanas</div>
+          <div class="ind-sub">MVP mínimo: listagem + mapa + cadastro de imóvel + plano do corretor + pagamento. CasaEstima™ pode vir depois.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Nível de Maturidade Atual</div>
+          <div class="ind-value"><span class="lbl lbl-blue">Média</span></div>
+          <div class="ind-sub">Modelo de negócio detalhado, benchmarks mapeados, projeções financeiras prontas. Falta arquitetura técnica e dev.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Break-even</div>
+          <div class="ind-value">Mês 8</div>
+          <div class="ind-sub">Com 250 corretores pagantes. Demora mais, mas a partir daí a curva de receita é praticamente vertical.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Capital Inicial Estimado</div>
+          <div class="ind-value">R$ 80–120k</div>
+          <div class="ind-sub">Dev 10–14 semanas solo. Se contratar 1 front, acelera para 7–8 semanas mas eleva custo para ~R$ 150–200k.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col1)"></span>Indicadores de Tomada de Decisão</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Potencial de Escala</div>
+          <div class="ind-value"><span class="lbl lbl-green">Alto</span></div>
+          <div class="ind-sub">Pode expandir para todo o Brasil. Referência (Grupo OLX/ZAP+VivaReal) vendido por R$ 2,9 bilhões. Dados B2B é um segundo produto dentro do mesmo.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Dependência de Terceiros / Equipe</div>
+          <div class="ind-value"><span class="lbl lbl-yellow">Média</span></div>
+          <div class="ind-sub">Dev pode ser feito solo, mas crescimento depende de tráfego pago e/ou vendedor para ativar corretores. Sem tráfego = crescimento orgânico lento.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">LTV / CAC (corretor)</div>
+          <div class="ind-value" style="color:var(--col2)">~16x</div>
+          <div class="ind-sub">CAC R$ 180–320. LTV R$ 4.320 (24 meses × R$ 600 − churn). Benchmark SaaS saudável é > 3x. 16x é excelente.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Risco Operacional</div>
+          <div class="ind-value"><span class="lbl lbl-yellow">Médio</span></div>
+          <div class="ind-sub">Concorrência ZAP/VivaReal é forte, mas regional no NE ainda é fraca. Risco técnico: mapa + dados podem ser complexos. Risco de mercado: churn do corretor se valor não for claro.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="verdict-row">
+    <div class="verdict-card">
+      <div class="label">Veredicto Executivo</div>
+      <div class="val" style="color:var(--col2)">🔵 EXECUTAR NO MÊS 2</div>
+      <div class="note">Iniciar arquitetura e dev enquanto SeguroViva já gera caixa. Não tente fazer os dois ao mesmo tempo no Mês 1.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="label">Prioridade no Pipeline</div>
+      <div class="val">Mês 2–6 (Fase Construção)</div>
+      <div class="note">Dev começa no M2, beta no M3, comercial no M4. Lançar em Fortaleza primeiro — maior mercado imobiliário do NE.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="label">Próximo Passo Imediato</div>
+      <div class="val">Definir MVP mínimo</div>
+      <div class="note">Listar os 3 user journeys críticos (corretor publica imóvel, comprador busca, assinatura). Tudo que não cabe nesses 3 vai para pós-launch.</div>
+    </div>
+  </div>
+
+  <div class="insight-box blue" style="margin-top:24px">
+    <h4>⚠️ Armadilha clássica do CasaViva: construir o Zillow completo antes de ter 10 usuários</h4>
+    <p>O MVP precisa ser brutalmente simples: listagem de imóvel + mapa básico + plano de assinatura + pagamento. CasaEstima™, score de bairro, dados de escola, B2B e financiamento são Features 2.0. Se você gastar 14 semanas construindo tudo isso antes de ter 1 corretor pagando, vai queimar caixa e energia num produto que pode não ter a tração esperada. Lance feio, itere rápido, cobre desde o dia 1.</p>
+  </div>
+
+</div>
+</div><!-- end tab-casa -->
+
+
+<!-- ========================= AUTO TAB ========================= -->
+<div id="tab-auto" class="tab-content">
+<div class="section">
+
+  <div class="project-header">
+    <div class="project-icon" style="background:rgba(245,200,66,0.1);">🚗</div>
+    <div class="project-header-text">
+      <h2>AutoViva — Aluguel P2P de Carros</h2>
+      <p>Clone do Turo com seguro embedded via corretora própria e PIX split. Maior complexidade técnica e operacional do ecossistema.</p>
+    </div>
+    <span class="maturity-tag lbl-yellow">Maturidade: Baixa — Apenas Ideia</span>
+  </div>
+
+  <div class="indicator-groups">
+
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col3)"></span>Indicadores Financeiros</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento M6 (Lançamento)</div>
+          <div class="ind-value" style="color:var(--col1)">R$ 8–28k</div>
+          <div class="ind-sub">Fortaleza piloto. Cenário otimista (28k) requer 280 veículos ativos e ocupação de 44%. Conservador: R$ 8k com 60–80 carros.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento M12</div>
+          <div class="ind-value" style="color:var(--col1)">R$ 180k</div>
+          <div class="ind-sub">850 veículos em 4 cidades. GMV R$ 580k/mês × take rate 31%. Depende fortemente de marketing local e reputação.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Faturamento Ano 1 Total</div>
+          <div class="ind-value" style="color:var(--col1)">R$ 820k</div>
+          <div class="ind-sub">Crescimento lento nos primeiros 6 meses (fase de bootstrap de frota). Aceleração após Mês 6–7.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Custo Operacional Mensal</div>
+          <div class="ind-value">R$ 3–7k</div>
+          <div class="ind-sub">Cloud, Mapbox, PIX split gateway, verificação de identidade (BaaS), suporte ao usuário, API seguro por viagem.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Margem Bruta</div>
+          <div class="ind-value" style="color:var(--col1)">~78%</div>
+          <div class="ind-sub">Take rate 31% (comissão 22% + seguro 8% + extras 1%). Custos variáveis de gateway e suporte reduzem para ~78%.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">ROI Estimado</div>
+          <div class="ind-value" style="color:var(--col1)">Médio (longo prazo)</div>
+          <div class="ind-sub">Capital inicial ~R$ 150k. Break-even Mês 9 (500+ viagens/mês). Potencial alto, mas curva de adoção é lenta por ser marketplace bilateral.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col2)"></span>Indicadores Operacionais</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Energia Mental</div>
+          <div class="ind-value"><span class="lbl lbl-red">Alta</span></div>
+          <div class="ind-sub">Marketplace bilateral (host + locatário), PIX split em tempo real, sistema de reservas com calendário, KYC/verificação de CNH, seguro por viagem embedded. Mais complexo dos 3.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Dedicação Semanal (MVP)</div>
+          <div class="ind-value">30–40h/sem</div>
+          <div class="ind-sub">O mais pesado de todos. Impraticável fazer solo enquanto CasaViva está em desenvolvimento ativo. Precisa de equipe ou ser sequencial.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Time To Market (TTM)</div>
+          <div class="ind-value" style="color:var(--col1)">16–20 semanas</div>
+          <div class="ind-sub">MVP: cadastro de veículo + booking + PIX split + seguro integrado + avaliações. Sem app mobile — WebApp responsivo primeiro.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Nível de Maturidade Atual</div>
+          <div class="ind-value"><span class="lbl lbl-yellow">Baixa</span></div>
+          <div class="ind-sub">Ideia com modelo financeiro detalhado. Falta: definição técnica, parceiro segurador por viagem, regulatório (SUSEP para seguro por viagem).</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Break-even</div>
+          <div class="ind-value">Mês 9</div>
+          <div class="ind-sub">O mais longo dos 3. Alta dependência de massa crítica (500+ viagens/mês). Até lá, o caixa do SeguroViva + CasaViva sustenta.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Capital Inicial Estimado</div>
+          <div class="ind-value">R$ 150k</div>
+          <div class="ind-sub">Dev 16–20 semanas + marketing de lançamento para atrair primeiros hosts + custos regulatórios do seguro por viagem.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="indicator-group">
+      <div class="group-title"><span class="group-dot" style="background:var(--col1)"></span>Indicadores de Tomada de Decisão</div>
+      <div class="indicators-grid" style="grid-template-columns:repeat(2,1fr)">
+        <div class="ind-cell">
+          <div class="ind-label">Potencial de Escala</div>
+          <div class="ind-value"><span class="lbl lbl-green">Alto</span></div>
+          <div class="ind-sub">Turo: US$ 2,7 bilhões. Sem concorrente P2P relevante no NE brasileiro. Sazonalidade turística favorece (pico jan–mar e jul).</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Dependência de Terceiros / Equipe</div>
+          <div class="ind-value"><span class="lbl lbl-red">Alta</span></div>
+          <div class="ind-sub">Marketplace bilateral: precisa de hosts (donos de carro) E locatários ao mesmo tempo. Sem massa crítica de veículos, a plataforma não gira. Requer marketing local intenso.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">LTV / CAC (host)</div>
+          <div class="ind-value" style="color:var(--col1)">~32x</div>
+          <div class="ind-sub">CAC host R$ 80–150. LTV R$ 4.800 (24 meses × R$ 200 comissão média). O melhor LTV/CAC dos 3, mas demora para chegar lá.</div>
+        </div>
+        <div class="ind-cell">
+          <div class="ind-label">Risco Operacional</div>
+          <div class="ind-value"><span class="lbl lbl-red">Alto</span></div>
+          <div class="ind-sub">Regulatório seguro por viagem (SUSEP). Fraudes (CNH falsa, danos ao veículo). Cold start de marketplace (frango e ovo). Sazonalidade de turismo.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="verdict-row">
+    <div class="verdict-card">
+      <div class="label">Veredicto Executivo</div>
+      <div class="val" style="color:var(--col1)">🟡 EXECUTAR NO MÊS 3–4</div>
+      <div class="note">Só iniciar desenvolvimento quando SeguroViva + CasaViva estiverem gerando caixa suficiente. AutoViva precisa de fôlego financeiro.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="label">Prioridade no Pipeline</div>
+      <div class="val">Mês 3–6 (Fase Escala)</div>
+      <div class="note">Escopo e regulatório no M3. Dev no M4–5. Beta Fortaleza no M5–6. Lançamento comercial começa no Mês 7.</div>
+    </div>
+    <div class="verdict-card">
+      <div class="label">Próximo Passo Imediato</div>
+      <div class="val">Mapear regulatório</div>
+      <div class="note">Consultar SUSEP sobre seguro por viagem (auto). Identificar 5 hosts potenciais (donos de frota pequena) em Fortaleza para validar interesse.</div>
+    </div>
+  </div>
+
+  <div class="insight-box yellow" style="margin-top:24px">
+    <h4>🎯 Diferencial que nenhum concorrente regional tem</h4>
+    <p>A corretora própria (SeguroViva) eliminando o custo de terceirização do seguro é o moat real do AutoViva. O Turo terceiriza para a Travelers. Você internaliza: é mais rápido para o usuário (sem redirect), mais barato (sem margem do intermediário) e mais lucrativo (você fica com a comissão de corretagem na mesma transação). Isso cria uma barreira de entrada que uma locadora tradicional ou um marketplace sem corretora não consegue replicar facilmente.</p>
+  </div>
+
+  <div class="insight-box red" style="margin-top:16px">
+    <h4>⚠️ Risco Principal: Cold Start do Marketplace</h4>
+    <p>Sem carros, ninguém aluga. Sem locatários, ninguém cadastra carro. Estratégia recomendada: recrute os primeiros 30–50 hosts manualmente antes de lançar a plataforma (WhatsApp, Instagram local, grupos de proprietários de carros no NE). Ofereça taxa zero nos primeiros 3 meses para hosts. Lance com frota garantida, não com plataforma vazia.</p>
+  </div>
+
+</div>
+</div><!-- end tab-auto -->
+
+
+<!-- ========================= MATRIX TAB ========================= -->
+<div id="tab-matrix" class="tab-content">
+<div class="section">
+
+  <div class="section-title">Matriz Comparativa de Decisão</div>
+  <div class="section-sub">Comparativo de todos os indicadores lado a lado para facilitar a priorização.</div>
+
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>Indicador</th>
+        <th style="color:var(--col3)">🛡️ SeguroViva</th>
+        <th style="color:var(--col2)">🏠 CasaViva</th>
+        <th style="color:var(--col1)">🚗 AutoViva</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="4" style="background:var(--surface2);font-size:0.67rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;padding:10px 16px">FINANCEIROS</td></tr>
+      <tr>
+        <td>Faturamento Mensal Projetado (M6)</td>
+        <td style="color:var(--col3);font-weight:600">R$ 280k (M12)</td>
+        <td style="color:var(--col2);font-weight:600">R$ 62k</td>
+        <td style="color:var(--col1);font-weight:600">R$ 8–28k</td>
+      </tr>
+      <tr>
+        <td>Custo Operacional Mensal</td>
+        <td>R$ 800–1.500</td>
+        <td>R$ 3–8k</td>
+        <td>R$ 3–7k</td>
+      </tr>
+      <tr>
+        <td>Margem Bruta</td>
+        <td style="color:var(--col3);font-weight:600">~80–82%</td>
+        <td style="color:var(--col2);font-weight:600">~85%</td>
+        <td style="color:var(--col1);font-weight:600">~78%</td>
+      </tr>
+      <tr>
+        <td>ROI Estimado</td>
+        <td style="color:var(--col3);font-weight:600">400%+ (Baixo invest.)</td>
+        <td>Médio-Alto (8x BEP)</td>
+        <td>Médio (9x BEP)</td>
+      </tr>
+      <tr>
+        <td>LTV / CAC</td>
+        <td style="color:var(--col3);font-weight:600">∞ (canais próprios)</td>
+        <td>~16x</td>
+        <td>~32x (mas lento)</td>
+      </tr>
+      <tr>
+        <td>Break-even</td>
+        <td style="color:var(--col3);font-weight:600">Mês 2–3</td>
+        <td>Mês 8</td>
+        <td>Mês 9</td>
+      </tr>
+      <tr>
+        <td>Capital Inicial Estimado</td>
+        <td style="color:var(--col3);font-weight:600">R$ 15–40k</td>
+        <td>R$ 80–120k</td>
+        <td>R$ 150k</td>
+      </tr>
+      <tr><td colspan="4" style="background:var(--surface2);font-size:0.67rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;padding:10px 16px">OPERACIONAIS</td></tr>
+      <tr>
+        <td>Energia Mental</td>
+        <td><span class="lbl lbl-green">Baixa</span></td>
+        <td><span class="lbl lbl-red">Alta</span></td>
+        <td><span class="lbl lbl-red">Alta</span></td>
+      </tr>
+      <tr>
+        <td>Dedicação Semanal (MVP)</td>
+        <td style="color:var(--col3);font-weight:600">8–12h/sem</td>
+        <td>25–35h/sem</td>
+        <td>30–40h/sem</td>
+      </tr>
+      <tr>
+        <td>Time To Market (TTM)</td>
+        <td style="color:var(--col3);font-weight:600">4–5 semanas</td>
+        <td>10–14 semanas</td>
+        <td>16–20 semanas</td>
+      </tr>
+      <tr>
+        <td>Maturidade Atual</td>
+        <td><span class="lbl lbl-green">Alta — Base existente</span></td>
+        <td><span class="lbl lbl-blue">Média — Escopo def.</span></td>
+        <td><span class="lbl lbl-yellow">Baixa — Ideia</span></td>
+      </tr>
+      <tr><td colspan="4" style="background:var(--surface2);font-size:0.67rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;padding:10px 16px">DECISÃO</td></tr>
+      <tr>
+        <td>Potencial de Escala</td>
+        <td><span class="lbl lbl-green">Alto (API nacional)</span></td>
+        <td><span class="lbl lbl-green">Alto (nacional)</span></td>
+        <td><span class="lbl lbl-green">Alto (regional→nac.)</span></td>
+      </tr>
+      <tr>
+        <td>Dependência de Terceiros</td>
+        <td><span class="lbl lbl-green">Baixa — 100% solo</span></td>
+        <td><span class="lbl lbl-yellow">Média — tráfego</span></td>
+        <td><span class="lbl lbl-red">Alta — marketplace</span></td>
+      </tr>
+      <tr>
+        <td>Risco Operacional</td>
+        <td><span class="lbl lbl-green">Baixo</span></td>
+        <td><span class="lbl lbl-yellow">Médio</span></td>
+        <td><span class="lbl lbl-red">Alto</span></td>
+      </tr>
+      <tr>
+        <td>Prioridade no Pipeline</td>
+        <td style="color:var(--col3);font-weight:700">🟢 1º — Mês 1</td>
+        <td style="color:var(--col2);font-weight:700">🔵 2º — Mês 2</td>
+        <td style="color:var(--col1);font-weight:700">🟡 3º — Mês 3–4</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div style="margin-top:32px">
+    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:16px;">Scorecard de Priorização (para executor solo)</div>
+
+    <div class="score-section">
+      <div class="score-row">
+        <div class="score-label">Geração de Caixa Imediato</div>
+        <div class="score-bar"><div class="score-fill" style="width:95%;background:var(--col3)"></div></div>
+        <div class="score-text" style="color:var(--col3)">9.5</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label" style="color:var(--col3)">SeguroViva · Facilidade de Exec.</div>
+        <div class="score-bar"><div class="score-fill" style="width:92%;background:var(--col3)"></div></div>
+        <div class="score-text" style="color:var(--col3)">9.2</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label" style="color:var(--col3)">SeguroViva · ROI/Esforço</div>
+        <div class="score-bar"><div class="score-fill" style="width:98%;background:var(--col3)"></div></div>
+        <div class="score-text" style="color:var(--col3)">9.8</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label" style="color:var(--col2)">CasaViva · Potencial de Receita</div>
+        <div class="score-bar"><div class="score-fill" style="width:88%;background:var(--col2)"></div></div>
+        <div class="score-text" style="color:var(--col2)">8.8</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label" style="color:var(--col2)">CasaViva · Valuation Potencial</div>
+        <div class="score-bar"><div class="score-fill" style="width:92%;background:var(--col2)"></div></div>
+        <div class="score-text" style="color:var(--col2)">9.2</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label" style="color:var(--col1)">AutoViva · Diferencial Competitivo</div>
+        <div class="score-bar"><div class="score-fill" style="width:85%;background:var(--col1)"></div></div>
+        <div class="score-text" style="color:var(--col1)">8.5</div>
+      </div>
+      <div class="score-row">
+        <div class="score-label" style="color:var(--col1)">AutoViva · Viabilidade Solo</div>
+        <div class="score-bar"><div class="score-fill" style="width:35%;background:var(--col1)"></div></div>
+        <div class="score-text" style="color:var(--col1)">3.5</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="risk-grid" style="margin-top:28px">
+    <div class="risk-card">
+      <div class="risk-level" style="background:rgba(255,92,106,0.1);color:var(--danger)">Risco Crítico</div>
+      <div class="r-title">Tentar executar os 3 projetos ao mesmo tempo</div>
+      <div class="r-desc">Com um único executor técnico, paralelizar SeguroViva + CasaViva + AutoViva leva ao fracasso dos 3. Energia dividida = nenhum chega ao mercado.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-level" style="background:rgba(245,200,66,0.1);color:var(--col1)">Risco Médio</div>
+      <div class="r-title">Começar pelo CasaViva antes do SeguroViva</div>
+      <div class="r-desc">Sem caixa garantido, você vai financiar 10–14 semanas de dev do CasaViva no crédito/reserva própria. Se o produto não decolar imediatamente, o stress financeiro compromete a qualidade.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-level" style="background:rgba(255,92,106,0.1);color:var(--danger)">Risco Alto</div>
+      <div class="r-title">AutoViva sem massa crítica de veículos</div>
+      <div class="r-desc">Lançar o marketplace com menos de 30–50 carros garante fracasso de produto. Plataforma de aluguel vazia não é produto, é prejuízo.</div>
+    </div>
+    <div class="risk-card">
+      <div class="risk-level" style="background:rgba(61,220,132,0.1);color:var(--col3)">Oportunidade</div>
+      <div class="r-title">SeguroViva como motor de caixa para os outros</div>
+      <div class="r-desc">Se o SeguroViva digitalizar 50% da carteira atual no Mês 1 e atingir R$ 45k no M3, você tem autonomia financeira para construir os outros 2 sem pressão. Esse é o cenário ideal.</div>
+    </div>
+  </div>
+
+</div>
+</div><!-- end tab-matrix -->
+
+<div class="footnote">
+  Ecossistema Viva + Seguro · Análise Estratégica · Mai 2026 · Uso interno · Confidencial
+</div>
+
+</div><!-- end app -->
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+</body>
+</html>
